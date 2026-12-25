@@ -7,6 +7,14 @@ My website was made with [Content Wind](https://content-wind.nuxt.space) theme.
 **Dev server**: `npm run dev`
 **Static build**: `npm run generate`
 
+## Where things are
+
+- **Pages**: `content/*.md`
+- **Projects**: `components/content/ProjectList.vue` and `OpensourceList.vue`
+- **Images**: `public/pixels/`, 22x22 pixels for a project logo and 14x14 for an icon in the text, both shown at twice their size
+- **Colours and layout**: `assets/css/main.css`
+- **Crane**: `lib/craneDrawing.ts` draws it, `components/content/Crane.vue` moves it. The container names are in `PLAN`.
+
 ## Contact
 
 [Pierre Dulac](http://github.com/dulacp)  
@@ -18,5 +26,7 @@ The following directories and their contents are Copyright Pierre Dulac. You may
 
 content/
 public/
+
+The [Geist](https://github.com/vercel/geist-font) fonts in `assets/fonts/` are under the SIL Open Font License.
 
 All other directories and files are MIT Licensed.

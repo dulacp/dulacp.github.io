@@ -1,28 +1,24 @@
 <script lang="ts" setup>
 const { navigation } = useContent()
-const appConfig = useAppConfig()
+const route = useRoute()
+
+// GitHub Pages serves /projects as /projects/
+const isCurrent = (path: string) => (route.path.replace(/\/+$/, '') || '/') === path
 </script>
 
 <template>
-  <div class="flex justify-between max-w-2xl px-4 py-4 mx-auto sm:px-8">
-    <!-- Navigation -->
-    <div class="text-gray-700 dark:text-gray-200">
-      <NuxtLink
-        v-for="link of navigation"
-        :key="link._path"
-        :to="link._path"
-        active-class="font-bold"
-        class="mr-6"
-      >
+  <header class="site-header">
+    <NuxtLink to="/" class="site-mark" aria-label="Pierre Dulac, home">
+      <svg width="34" height="18" viewBox="0 0 17 9" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#17191c" d="M0 0h17v9H0z" />
+        <path fill="#ffc60a" d="M1 1h15v7H1z" />
+        <path fill="#b98a00" d="M3 2h1v5H3zM6 2h1v5H6zM9 2h1v5H9zM12 2h1v5h-1z" />
+      </svg>
+    </NuxtLink>
+    <nav>
+      <NuxtLink v-for="link of navigation" :key="link._path" :to="link._path" :class="{ current: isCurrent(link._path) }">
         {{ link.title }}
       </NuxtLink>
-    </div>
-    <!-- Social icons & Color Mode -->
-    <div class="space-x-3 transition text-gray-500">
-      <a v-if="appConfig.socials?.twitter" :href="`https://twitter.com/${appConfig.socials?.twitter}`" title="Twitter" class="dark:text-gray-100 hover:text-gray-700 dark:hover:text-gray-300"><Icon name="fa-brands:twitter" class="w-5 h-5" /></a>
-      <a v-if="appConfig.socials?.github" :href="`https://github.com/${appConfig.socials?.github}`" title="GitHub" class="dark:text-gray-100 hover:text-gray-700 dark:hover:text-gray-300"><Icon name="fa-brands:github" class="w-5 h-5" /></a>
-      <a v-if="appConfig.socials?.linkedin" :href="`https://linkedin.com/in/${appConfig.socials?.linkedin}`" title="LinkedIn" class="dark:text-gray-100 hover:text-gray-700 dark:hover:text-gray-300"><Icon name="fa-brands:linkedin" class="w-5 h-5" /></a>
-      <ColorModeSwitch class="dark:text-gray-100 hover:text-gray-700 dark:hover:text-gray-300" />
-    </div>
-  </div>
+    </nav>
+  </header>
 </template>
