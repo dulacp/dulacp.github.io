@@ -1,13 +1,8 @@
-<script setup>
-</script>
-
 <template>
-  <ul class="not-prose space-y-3 w-full max-w-4xl mx-auto pt-4 mb-6 border-gray-200">
+  <ul class="projects">
 
     <li>
       <OpensourceCard
-        icon="https://github.com/favicon.ico"
-        url="https://github.com/google/crmint"
         name="CRMint"
         repo="google/crmint"
         year="2019"
@@ -17,8 +12,6 @@
 
     <li>
       <OpensourceCard
-        icon="https://github.com/favicon.ico"
-        url="https://github.com/dulacp/django-accounting"
         name="Accounting for Django"
         repo="dulacp/django-accounting"
         year="2017"
@@ -28,8 +21,6 @@
 
     <li>
       <OpensourceCard
-        icon="https://github.com/favicon.ico"
-        url="https://github.com/dulacp/igenstrings"
         name="igenstrings"
         repo="dulacp/igenstrings"
         year="2016"
@@ -39,8 +30,6 @@
 
     <li>
       <OpensourceCard
-        icon="https://github.com/favicon.ico"
-        url="https://github.com/dulacp/DPMeterView"
         name="DPMeterView"
         repo="dulacp/DPMeterView"
         year="2013"
@@ -50,8 +39,6 @@
 
     <li>
       <OpensourceCard
-        icon="https://github.com/favicon.ico"
-        url="https://github.com/dulacp/project_euler"
         name="Project Euler"
         repo="dulacp/project_euler"
         year="2013"

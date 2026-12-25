@@ -1,0 +1,366 @@
+@font-face {
+  font-family: "Geist";
+  src: url("~/assets/fonts/geist-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Pixel";
+  src: url("~/assets/fonts/geist-pixel-square-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f4f5f3;
+  --ink: #17191c;
+  --mute: #565b61;
+  --plan: #2456c9;
+  --tint: #aec2ee;
+  --rule: #d6dbe4;
+  --sign: #ffc60a;
+  --on-sign: #17191c;
+  --gutter: clamp(20px, 6vw, 88px);
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg: #14305f;
+  --ink: #f0f4fd;
+  --mute: #b4c5e6;
+  --plan: #a9c4fa;
+  --tint: #4d6da6;
+  --rule: #2f4e82;
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 "Geist", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--plan);
+  outline-offset: 3px;
+}
+
+.site {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.document-driven-page {
+  flex: 1;
+  display: flex;
+}
+
+/* Header */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px var(--gutter);
+}
+
+.site-mark {
+  padding: 8px 0;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 26px;
+}
+
+.site-header nav a {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.site-header nav a:hover,
+.site-header nav a.current {
+  color: var(--ink);
+}
+
+.site-header nav a.current {
+  border-color: var(--sign);
+}
+
+/* Footer */
+
+.site-footer {
+  display: flex;
+  gap: 26px;
+  padding: 10px var(--gutter) 14px;
+  border-top: 1px solid var(--plan);
+  color: var(--mute);
+  font-size: 15px;
+}
+
+.site-footer a,
+.site-footer button {
+  padding: 9px 0;
+  text-decoration: none;
+}
+
+.site-footer a:hover,
+.site-footer button:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--plan);
+  text-underline-offset: 5px;
+}
+
+.site-theme {
+  margin-left: auto;
+}
+
+/* Pages */
+
+.page {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(20px, 6vh, 64px) var(--gutter) 0;
+}
+
+.page > * {
+  flex: 1;
+}
+
+/* At 52.632px every pixel of Geist Pixel is exactly 2px, the grid of the crane and the icons. */
+.page h1 {
+  width: fit-content;
+  height: fit-content;
+  margin: 0 0 34px;
+  padding-bottom: 18px;
+  font: 400 52.632px/1 "Geist Pixel", "Geist", sans-serif;
+  letter-spacing: -2px;
+  --line: linear-gradient(var(--plan), var(--plan)) no-repeat;
+  background:
+    var(--line) 0 calc(100% - 4px) / 100% 1px,
+    var(--line) 0 100% / 1px 9px,
+    var(--line) 100% 100% / 1px 9px;
+}
+
+.page-home > * {
+  display: grid;
+  grid-template: auto 1fr / auto minmax(0, 35em);
+  justify-content: space-between;
+  column-gap: 40px;
+}
+
+.intro {
+  grid-area: 1 / 2 / 3 / 3;
+  max-width: 35em;
+  margin-bottom: 48px;
+}
+
+.intro p {
+  margin: 0 0 1em;
+}
+
+.intro em {
+  font-style: normal;
+  font-weight: 500;
+}
+
+.intro a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--plan);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.intro a:hover {
+  background: var(--sign);
+  color: var(--on-sign);
+  text-decoration-color: transparent;
+}
+
+.pixel {
+  white-space: nowrap;
+}
+
+.pixel img {
+  display: inline-block;
+  margin: -6px 1px -6px 0;
+  vertical-align: baseline;
+  image-rendering: pixelated;
+}
+
+.crane {
+  grid-area: 2 / 1;
+  align-self: end;
+  justify-self: start;
+  cursor: pointer;
+}
+
+.crane canvas {
+  display: block;
+  /* Holds the place until Crane.vue sets the exact size. */
+  width: min(512px, 100vw - 16px);
+  image-rendering: pixelated;
+}
+
+/* Lists of projects */
+
+.projects {
+  margin: 0 0 56px;
+  padding: 0;
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.1fr) minmax(0, 1.7fr) 7em;
+  gap: 4px 22px;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-icon {
+  display: block;
+  image-rendering: pixelated;
+}
+
+.project-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+a.project:hover .project-title,
+a.project:focus-visible .project-title {
+  background: var(--sign);
+  color: var(--on-sign);
+}
+
+.project-tag,
+.project-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mute);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.project-tag::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--plan);
+}
+
+.project-tag.highlight::before {
+  border-color: var(--sign);
+  background: var(--sign);
+}
+
+.project-stars svg {
+  color: var(--plan);
+}
+
+.project-description {
+  margin: 0;
+  color: var(--mute);
+  line-height: 1.45;
+}
+
+.project-year {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) and (max-width: 1240px) {
+  .crane canvas {
+    width: 256px;
+  }
+}
+
+@media (max-width: 899px) {
+  .page-home > * {
+    grid-template: auto auto 1fr / minmax(0, 1fr);
+  }
+
+  .page-home h1 {
+    margin-bottom: 30px;
+  }
+
+  .intro {
+    grid-area: 2 / 1;
+  }
+
+  .crane {
+    grid-area: 3 / 1;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    padding-block: 12px;
+  }
+
+  .site-header nav {
+    gap: 18px;
+  }
+
+  .project {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    align-items: start;
+  }
+
+  .project-icon {
+    grid-row: 1 / 3;
+  }
+
+  .project-description {
+    grid-area: 2 / 2 / 3 / 4;
+  }
+
+  .project-year {
+    grid-area: 1 / 3;
+  }
+}
+
+@media (max-width: 380px) {
+  /* 1.5px per pixel */
+  .page h1 {
+    font-size: 39.474px;
+  }
+
+  .site-header nav {
+    gap: 14px;
+    font-size: 16px;
+  }
+
+  .site-footer {
+    gap: 20px;
+  }
+}
