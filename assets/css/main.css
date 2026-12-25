@@ -172,11 +172,6 @@ body {
   margin: 0 0 1em;
 }
 
-.intro em {
-  font-style: normal;
-  font-weight: 500;
-}
-
 .intro a {
   font-weight: 500;
   text-decoration: underline;
@@ -189,17 +184,6 @@ body {
   background: var(--sign);
   color: var(--on-sign);
   text-decoration-color: transparent;
-}
-
-.pixel {
-  white-space: nowrap;
-}
-
-.pixel img {
-  display: inline-block;
-  margin: -6px 1px -6px 0;
-  vertical-align: baseline;
-  image-rendering: pixelated;
 }
 
 .crane {
