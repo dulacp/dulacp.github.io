@@ -3,11 +3,11 @@
 
     <li>
       <ProjectCard
-        icon="(·)"
-        url="https://dotprod.ai"
-        name="Dot·Prod AI"
-        year="2023"
-        description="AI solutions for private"
+        icon="https://entropia.io/favicons/favicon-48x48.png"
+        url="https://entropia.io"
+        name="Entropia"
+        year="2023 &ndash; Now"
+        description="Cofounder &amp; CPTO. Virtual data room to run M&amp;A deals through closing (formerly Dotprod)"
       >
         <template v-slot:extraTag>
           <span class="px-2 py-1 text-xs font-medium text-green-800 bg-green-100 rounded-full">
@@ -101,7 +101,7 @@
         url="https://www.anycommerce.io"
         name="AnyCommerce"
         year="2012"
-        description="Co-founded AnyCommerce (formerly known as Wynd)"
+        description="Co-founded AnyCommerce, acquired by ChapsVision in 2024"
       >
         <template v-slot:extraTag>
           <span class="px-2 py-1 text-xs font-medium text-green-800 bg-green-100 rounded-full">
@@ -116,7 +116,7 @@
         icon="💸"
         url="https://www.newsreports.com/napster-and-friendcash-come-to-the-app-store/"
         name="FriendCash iOS"
-        year="2009"
+        year="2009 &ndash; 2018"
         description="Manage expenses between friends and family"
       >
         <template v-slot:extraTag>
