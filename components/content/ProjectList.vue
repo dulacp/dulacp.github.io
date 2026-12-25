@@ -44,7 +44,7 @@
 
     <li>
       <ProjectCard
-        icon="🌐"
+        icon="/logos/360player.png"
         name="360player"
         year="2017"
         description="Create virtual tours and embed them on your website"
