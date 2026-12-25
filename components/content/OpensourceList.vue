@@ -24,7 +24,7 @@
         name="igenstrings"
         repo="dulacp/igenstrings"
         year="2016"
-        description="Apple genstrings command on steroids by adding merging superpowers"
+        description="Apple's genstrings command, with merging added"
       />
     </li>
 
@@ -42,7 +42,7 @@
         name="Project Euler"
         repo="dulacp/project_euler"
         year="2013"
-        description="Those are my solutions to the Euler problems from the Project Euler"
+        description="My solutions to the Project Euler problems"
       />
     </li>
 

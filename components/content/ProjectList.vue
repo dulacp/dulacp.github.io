@@ -29,7 +29,7 @@
         url="https://www.linkedin.com/in/dulacp/"
         name="Google"
         year="2017 &ndash; 2023"
-        description="Applied AI as a Solutions Engineer for Ads large customers"
+        description="Solutions Engineer, applying AI for large Ads customers"
       />
     </li>
 
@@ -60,7 +60,7 @@
         url="https://www.itcdiaeurope.com/featured-insurtechs/valoo-previously-cbien-the-platform-for-your-belongings/"
         name="Valoo"
         year="2014"
-        description="CTO by interim for this on-demand insurance startup"
+        description="Interim CTO of an on-demand insurance startup"
         tag="Retired"
       />
     </li>
