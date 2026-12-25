@@ -107,8 +107,8 @@
 
     <li>
       <ProjectCard
-        icon="https://www.anycommerce.io/favicon.ico"
-        url="https://www.anycommerce.io"
+        icon="/logos/anycommerce.png"
+        url="https://www.chapsvision.com/?p=25694"
         name="AnyCommerce"
         year="2012"
         description="Co-founded AnyCommerce, acquired by ChapsVision in 2024"
