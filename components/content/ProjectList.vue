@@ -19,12 +19,17 @@
 
     <li>
       <ProjectCard
-        icon="https://virtualface.app/favicon.ico"
-        url="https://virtualface.app"
+        icon="📸"
         name="Virtual Face AI"
         year="2023"
         description="Corporate headshots in 20 minutes by overfitting Stable Diffusion on a face"
-      />
+      >
+        <template v-slot:extraTag>
+          <span class="px-2 py-1 text-xs font-medium text-red-800 bg-red-100 rounded-full">
+            Retired
+          </span>
+        </template>
+      </ProjectCard>
     </li>
 
     <li>
@@ -39,12 +44,17 @@
 
     <li>
       <ProjectCard
-        icon="https://cdn.360player.io/static/images/ico/favicon-32.fbd7b5243a00.png"
-        url="https://360player.io"
+        icon="🌐"
         name="360player"
         year="2017"
         description="Create virtual tours and embed them on your website"
-      />
+      >
+        <template v-slot:extraTag>
+          <span class="px-2 py-1 text-xs font-medium text-red-800 bg-red-100 rounded-full">
+            Retired
+          </span>
+        </template>
+      </ProjectCard>
     </li>
 
     <li>

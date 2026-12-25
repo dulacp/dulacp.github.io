@@ -6,7 +6,7 @@ defineProps({
   },
   url: {
     type: String,
-    required: true,
+    default: '',
   },
   name: {
     type: String,
@@ -24,7 +24,13 @@ defineProps({
 </script>
 
 <template>
-  <a :href="url" target="_blank" class="not-prose flex items-center p-4 bg-white rounded-lg border-gray-200 dark:bg-slate-400/10 dark:border-transparent border-2 shadow-sm hover:shadow-xl transition duration-300">
+  <component
+    :is="url ? 'a' : 'div'"
+    :href="url || undefined"
+    :target="url ? '_blank' : undefined"
+    class="not-prose flex items-center p-4 bg-white rounded-lg border-gray-200 dark:bg-slate-400/10 dark:border-transparent border-2 shadow-sm transition duration-300"
+    :class="{ 'hover:shadow-xl': url }"
+  >
     <div class="flex items-center justify-center flex-shrink-0 w-12 h-12 text-white bg-white dark:bg-white/10 rounded-full">
       <span v-if="!icon.startsWith('https://')" class="text-xl text-black font-bold">{{ icon }}</span>
       <img v-else :src="icon" class="w-8 h-8 rounded-full" />
@@ -43,5 +49,5 @@ defineProps({
         {{ description }}
       </p>
     </div>
-  </a>
+  </component>
 </template>
