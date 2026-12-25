@@ -19,7 +19,7 @@
 
     <li>
       <ProjectCard
-        icon="📸"
+        icon="/logos/virtualface.png"
         name="Virtual Face AI"
         year="2023"
         description="Corporate headshots in 20 minutes by overfitting Stable Diffusion on a face"
