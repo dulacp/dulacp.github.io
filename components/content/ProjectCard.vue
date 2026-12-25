@@ -4,8 +4,10 @@ withDefaults(defineProps<{
   year: string
   description: string
   url?: string
-  /** A 22x22 image from public/pixels, shown at twice its size. */
+  /** A logo from public/logos, or a 22x22 drawing from public/pixels for a project without one. */
   icon?: string
+  /** Puts the logo on a white square, for one that needs a white background. */
+  plate?: boolean
   tag?: string
   highlight?: boolean
 }>(), { url: '', icon: '', tag: '' })
@@ -19,7 +21,14 @@ withDefaults(defineProps<{
     :target="url ? '_blank' : undefined"
   >
     <slot name="icon">
-      <img :src="`/pixels/${icon}.png`" alt="" width="44" height="44" class="project-icon">
+      <img
+        :src="icon"
+        alt=""
+        width="44"
+        height="44"
+        class="project-icon"
+        :class="{ plate, pixelated: icon.startsWith('/pixels/') }"
+      >
     </slot>
     <h2 class="project-name">
       <span class="project-title">{{ name }}</span>

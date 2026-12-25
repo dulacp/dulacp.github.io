@@ -11,7 +11,8 @@ My website was made with [Content Wind](https://content-wind.nuxt.space) theme.
 
 - **Pages**: `content/*.md`
 - **Projects**: `components/content/ProjectList.vue` and `OpensourceList.vue`
-- **Images**: `public/pixels/`, the project logos, 22x22 pixels shown at twice their size
+- **Logos**: `public/logos/`, the original files. They are trademarks: don't redraw or pixelate them.
+- **Drawings**: `public/pixels/`, for projects without a logo, 22x22 pixels shown at twice their size
 - **Colours and layout**: `assets/css/main.css`
 - **Crane**: `lib/craneDrawing.ts` draws it, `components/content/Crane.vue` moves it. The container names are in `PLAN`.
 

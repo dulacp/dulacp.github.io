@@ -140,7 +140,7 @@ body {
   flex: 1;
 }
 
-/* At 52.632px every pixel of Geist Pixel is exactly 2px, the grid of the crane and the icons. */
+/* At 52.632px every pixel of Geist Pixel is exactly 2px, the grid of the crane. */
 .page h1 {
   width: fit-content;
   height: fit-content;
@@ -222,6 +222,14 @@ body {
 
 .project-icon {
   display: block;
+}
+
+.project-icon.plate {
+  padding: 6px;
+  background: #fff;
+}
+
+.project-icon.pixelated {
   image-rendering: pixelated;
 }
 
